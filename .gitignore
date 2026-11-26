@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.log
+data/
+.pytest_cache/
+
+# 自签证书与私钥：绝不允许入库
+nginx/certs/
+# Nginx 访问日志
+nginx/logs/

@@ -1,0 +1,25 @@
+# Nginx 服务（通过 override 文件追加，不动主 compose 文件）
+# docker compose 会自动加载 docker-compose.override.yml
+services:
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: shortlink-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./nginx/snippets:/etc/nginx/snippets:ro
+      - ./nginx/certs:/etc/nginx/certs:ro
+      - ./nginx/logs:/var/log/nginx
+    depends_on:
+      app:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/healthz"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    mem_limit: 64m
+    restart: unless-stopped

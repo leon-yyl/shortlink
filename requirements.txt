@@ -1,0 +1,9 @@
+# 只锁大版本区间，避免半年后某个精确版本从 PyPI 消失导致构建失败
+fastapi>=0.110,<1.0
+uvicorn[standard]>=0.29,<1.0
+sqlalchemy>=2.0,<2.1
+pymysql>=1.1,<2.0
+# MySQL 8 默认 caching_sha2_password 认证，pymysql 需要它才能连上
+cryptography>=42
+redis>=5.0,<6.0
+prometheus-client>=0.20,<1.0
