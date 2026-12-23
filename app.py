@@ -138,7 +138,7 @@ async def lifespan(_: FastAPI):
     log.info("已释放连接池，退出")
 
 
-app = FastAPI(title=APP_NAME, version="0.1.0", lifespan=lifespan)
+app = FastAPI(title=APP_NAME, version="0.2.0", lifespan=lifespan)
 
 
 # ---------------------------------------------------------------- 中间件
